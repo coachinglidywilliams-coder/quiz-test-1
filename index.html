@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quel type de jaloux·se es-tu ? - Quiz Lidy Williams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #000 0%, #2a2a2a 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+        }
+        
+        .logo {
+            max-width: 350px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        #intro {
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+        
+        #intro h1 {
+            color: #DC143C;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        #intro p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .button {
+            background: #D4AF37;
+            color: #000;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50px;
+            margin-top: 30px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .button:hover {
+            background: #c29d2f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        #progressBar {
+            display: none;
+            background: rgba(255, 255, 255, 0.2);
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        #progressFill {
+            background: linear-gradient(90deg, #D4AF37, #DC143C);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .question-container {
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .question-container.active {
+            display: block;
+        }
+        
+        .question-number {
+            color: #D4AF37;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .question h3 {
+            color: #DC143C;
+            font-size: 1.6em;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            background: #fff;
+            border: 3px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        
+        .option:hover {
+            border-color: #D4AF37;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            border-color: #DC143C;
+            background: #fff5f5;
+            font-weight: bold;
+        }
+        
+        #results {
+            display: none;
+        }
+        
+        .result-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+            padding: 50px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .result-icon {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .result-title {
+            color: #DC143C;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .result-description {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .traits {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #D4AF37;
+        }
+        
+        .traits h4 {
+            color: #000;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+        }
+        
+        .traits ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .traits li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            font-size: 1.1em;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .traits li:last-child {
+            border-bottom: none;
+        }
+        
+        .traits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #DC143C;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        .advice-box {
+            background: linear-gradient(135deg, #2a2a2a, #000);
+            color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 3px solid #D4AF37;
+        }
+        
+        .advice-box h4 {
+            color: #D4AF37;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .advice-box p {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .email-capture {
+            background: linear-gradient(to right, #DC143C, #8B0000);
+            color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .email-capture h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .email-capture p {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+        
+        .email-form {
+            display: flex;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .email-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+        }
+        
+        .email-form button {
+            padding: 15px 30px;
+            background: #D4AF37;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .email-form button:hover {
+            background: #c29d2f;
+            transform: translateY(-2px);
+        }
+        
+        .cta-formation {
+            background: #fff;
+            color: #000;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            border: 5px solid #D4AF37;
+            margin-top: 30px;
+        }
+        
+        .cta-formation h3 {
+            color: #DC143C;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .cta-formation p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .cta-formation .button {
+            background: #DC143C;
+            color: #fff;
+        }
+        
+        .cta-formation .button:hover {
+            background: #b01030;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                max-width: 250px;
+            }
+            
+            #intro {
+                padding: 30px 20px;
+            }
+            
+            #intro h1 {
+                font-size: 1.8em;
+            }
+            
+            .question-container {
+                padding: 25px 20px;
+            }
+            
+            .result-card {
+                padding: 30px 20px;
+            }
+            
+            .email-form {
+                flex-direction: column;
+            }
+            
+            .email-form input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="logo-lidy-williams.jpg" alt="Lidy Williams Coaching" class="logo">
+        </div>
+        
+        <div id="intro">
+            <h1>Quel type de jaloux·se es-tu ?</h1>
+            <p>La jalousie ne se manifeste pas de la même façon pour tout le monde.</p>
+            <p>Certaines personnes explosent, d'autres se figent. Certaines ruminent, d'autres contrôlent. Et certaines la gèrent avec conscience.</p>
+            <p><strong>Et toi ? Découvre ton profil de jalousie en 7 questions.</strong></p>
+            <p>Ce quiz t'aidera à mieux comprendre comment TA jalousie fonctionne, et surtout, comment la gérer efficacement.</p>
+            <button class="button" onclick="startQuiz()">COMMENCER LE QUIZ</button>
+        </div>
+        
+        <div id="progressBar">
+            <div id="progressFill"></div>
+        </div>
+        
+        <div id="quizContainer"></div>
+        
+        <div id="results">
+            <div class="result-card">
+                <div class="result-icon" id="resultIcon"></div>
+                <h2 class="result-title" id="resultTitle"></h2>
+                <p class="result-description" id="resultDescription"></p>
+                
+                <div class="traits">
+                    <h4>Tes traits caractéristiques :</h4>
+                    <ul id="resultTraits"></ul>
+                </div>
+                
+                <div class="advice-box">
+                    <h4>💡 Ce que tu dois savoir :</h4>
+                    <p id="resultAdvice"></p>
+                </div>
+            </div>
+            
+            <div class="email-capture">
+                <h3>📧 Reçois ton analyse détaillée par email</h3>
+                <p>Entre ton email pour recevoir un guide personnalisé selon ton profil de jalousie + des exercices pratiques pour commencer à gérer ta jalousie dès maintenant.</p>
+                <form class="email-form" onsubmit="submitEmail(event)">
+                    <input type="email" id="emailInput" placeholder="ton@email.com" required>
+                    <button type="submit">RECEVOIR MON ANALYSE</button>
+                </form>
+            </div>
+            
+            <div class="cta-formation" id="ctaFormation">
+                <h3>Prêt·e à transformer cette jalousie ?</h3>
+                <p id="ctaMessage"></p>
+                <p><strong>Ma formation "Gérer la Jalousie au Quotidien" te donnera tous les outils pour :</strong></p>
+                <p>✓ Comprendre tes déclencheurs spécifiques<br>
+                ✓ Gérer les crises en temps réel<br>
+                ✓ Reconstruire ta sécurité intérieure<br>
+                ✓ Transformer la jalousie en croissance</p>
+                <button class="button" onclick="goToFormation()">DÉCOUVRIR LA FORMATION</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const questions = [
+            {
+                question: "Tu découvres que ton partenaire a une date avec quelqu'un d'autre ce soir. Ta première réaction :",
+                options: [
+                    { text: "Panique immédiate, j'ai envie de pleurer ou de vomir", type: "submerge" },
+                    { text: "Colère explosive, j'ai envie de tout casser", type: "volcanique" },
+                    { text: "Je me ferme complètement et je ne dis rien", type: "glaciale" },
+                    { text: "J'exige de savoir tous les détails : où, qui, combien de temps", type: "controlant" },
+                    { text: "J'imagine immédiatement le pire scénario possible", type: "ruminant" },
+                    { text: "Je ressens une gêne mais j'en parle calmement avec mon partenaire", type: "consciente" }
+                ]
+            },
+            {
+                question: "Pendant que ton partenaire est à sa date, tu :",
+                options: [
+                    { text: "Ne peux rien faire d'autre, l'anxiété me paralyse", type: "submerge" },
+                    { text: "Explose en messages ou appels", type: "volcanique" },
+                    { text: "Fais semblant que tout va bien mais je souffre en silence", type: "glaciale" },
+                    { text: "Vérifie constamment mon téléphone et les réseaux sociaux", type: "controlant" },
+                    { text: "Imagine tous les scénarios possibles en boucle", type: "ruminant" },
+                    { text: "Je m'occupe avec une activité que j'aime et je gère mon inconfort", type: "consciente" }
+                ]
+            },
+            {
+                question: "Après la date, tu as tendance à :",
+                options: [
+                    { text: "Pleurer ou avoir une crise émotionnelle intense", type: "submerge" },
+                    { text: "Faire une scène ou exprimer ma colère violemment", type: "volcanique" },
+                    { text: "Bouder pendant des jours sans vraiment en parler", type: "glaciale" },
+                    { text: "Interroger mon partenaire sur chaque détail", type: "controlant" },
+                    { text: "Continuer à y penser pendant des jours", type: "ruminant" },
+                    { text: "Demander un débrief et partager ce que j'ai ressenti", type: "consciente" }
+                ]
+            },
+            {
+                question: "Ta jalousie se manifeste principalement :",
+                options: [
+                    { text: "Par des crises d'anxiété ou des sensations physiques intenses", type: "submerge" },
+                    { text: "Par des explosions émotionnelles soudaines", type: "volcanique" },
+                    { text: "Par un retrait émotionnel et du silence", type: "glaciale" },
+                    { text: "Par un besoin de tout savoir et tout contrôler", type: "controlant" },
+                    { text: "Par des pensées obsessionnelles que je n'arrive pas à arrêter", type: "ruminant" },
+                    { text: "Par une émotion que je reconnais et que je communique", type: "consciente" }
+                ]
+            },
+            {
+                question: "Quand tu imagines ton partenaire avec quelqu'un d'autre :",
+                options: [
+                    { text: "Je sens comme si je me noyais, c'est insupportable physiquement", type: "submerge" },
+                    { text: "Je ressens une rage intense qui monte d'un coup", type: "volcanique" },
+                    { text: "Je me déconnecte émotionnellement pour ne pas souffrir", type: "glaciale" },
+                    { text: "J'ai besoin de savoir exactement ce qui se passe pour me rassurer", type: "controlant" },
+                    { text: "Je ne peux pas m'empêcher d'y penser encore et encore", type: "ruminant" },
+                    { text: "C'est inconfortable mais je respire et je reviens au présent", type: "consciente" }
+                ]
+            },
+            {
+                question: "Quand tu parles de ta jalousie avec ton partenaire :",
+                options: [
+                    { text: "Je n'arrive plus à articuler, submergé·e par l'émotion", type: "submerge" },
+                    { text: "Ça dégénère rapidement en dispute intense", type: "volcanique" },
+                    { text: "J'ai du mal à exprimer ce que je ressens vraiment", type: "glaciale" },
+                    { text: "Je pose beaucoup de questions pour comprendre et anticiper", type: "controlant" },
+                    { text: "Je tourne en rond sans vraiment avancer", type: "ruminant" },
+                    { text: "J'utilise la CNV ou des outils de communication bienveillante", type: "consciente" }
+                ]
+            },
+            {
+                question: "Après une crise de jalousie, tu te sens généralement :",
+                options: [
+                    { text: "Épuisé·e émotionnellement et physiquement", type: "submerge" },
+                    { text: "Coupable de mon explosion mais encore en colère", type: "volcanique" },
+                    { text: "Isolé·e et incompris·e", type: "glaciale" },
+                    { text: "Frustré·e de ne pas avoir assez de réponses", type: "controlant" },
+                    { text: "Coincé·e dans mes pensées, incapable de lâcher prise", type: "ruminant" },
+                    { text: "Soulagé·e d'avoir exprimé et entendu·e par mon partenaire", type: "consciente" }
+                ]
+            }
+        ];
+        
+        const profiles = {
+            submerge: {
+                icon: "🌊",
+                title: "La Jalouse Submergée",
+                description: "Ta jalousie t'envahit comme une vague. Tu es complètement submergé·e par tes émotions, incapable de penser clairement. C'est physique, intense, et ça te paralyse.",
+                traits: [
+                    "Crises d'anxiété ou de panique intenses",
+                    "Sensations physiques écrasantes (cœur qui bat, nausée, tremblements)",
+                    "Difficulté à articuler ou réfléchir pendant la crise",
+                    "Sentiment d'être noyé·e ou écrasé·e par l'émotion"
+                ],
+                advice: "Ton travail principal : apprendre à réguler ton système nerveux AVANT de pouvoir parler ou agir. Tu as besoin d'outils de gestion d'urgence et de techniques de respiration. Ma formation t'apprendra le protocole de crise spécifique pour ton profil.",
+                ctaMessage: "Tu as besoin d'outils concrets pour calmer ton système nerveux et sortir des crises de panique. La formation te donnera un protocole d'urgence adapté à ton profil submergé."
+            },
+            volcanique: {
+                icon: "🌋",
+                title: "La Jalouse Volcanique",
+                description: "Ta jalousie explose. Tu passes de 0 à 100 en quelques secondes. La colère monte violemment et tu as besoin de l'exprimer immédiatement, parfois de façon destructrice.",
+                traits: [
+                    "Explosions de colère soudaines et intenses",
+                    "Impulsivité dans les réactions (messages agressifs, accusations)",
+                    "Difficulté à contenir l'émotion avant qu'elle sorte",
+                    "Regrets après coup mais cycle qui se répète"
+                ],
+                advice: "Ton travail principal : identifier les signes avant-coureurs de l'explosion et créer un espace entre le déclencheur et ta réaction. Tu as besoin de techniques pour canaliser l'énergie de la colère autrement. La formation t'enseignera comment interrompre le cycle volcanique.",
+                ctaMessage: "Tu dois apprendre à identifier les signes avant l'explosion et créer un espace entre déclencheur et réaction. La formation te donnera des techniques pour canaliser ta colère autrement."
+            },
+            glaciale: {
+                icon: "🧊",
+                title: "La Jalouse Glaciale",
+                description: "Ta jalousie te fige. Tu te fermes, tu te retires, tu boucliers. De l'extérieur, tout semble calme, mais à l'intérieur, c'est l'enfer. Tu souffres en silence.",
+                traits: [
+                    "Retrait émotionnel et silence radio",
+                    "Difficulté à exprimer ce que tu ressens vraiment",
+                    "Bouclier protecteur qui t'isole de ton partenaire",
+                    "Souffrance interne intense mais invisible de l'extérieur"
+                ],
+                advice: "Ton travail principal : apprendre à identifier et nommer tes émotions AVANT qu'elles te gèlent complètement. Tu as besoin d'outils pour réouvrir la communication et sortir de ton isolement. La formation t'aidera à briser le cycle de silence.",
+                ctaMessage: "Tu dois apprendre à exprimer ce que tu ressens avant que ça te gèle complètement. La formation te donnera les mots et la structure pour sortir de ton silence et reconnecter avec ton partenaire."
+            },
+            controlant: {
+                icon: "🎯",
+                title: "La Jalouse Contrôlante",
+                description: "Ta jalousie te pousse à tout vouloir savoir et anticiper. Tu poses des questions, tu vérifies, tu analyses. Le contrôle devient ton mécanisme de protection contre l'incertitude.",
+                traits: [
+                    "Besoin constant de savoir ce qui se passe",
+                    "Questions répétées pour comprendre et anticiper",
+                    "Vérification des réseaux sociaux, messages, emploi du temps",
+                    "Difficulté à tolérer l'incertitude et l'inconnu"
+                ],
+                advice: "Ton travail principal : reconnaître que le contrôle est une illusion qui renforce ta jalousie au lieu de la calmer. Tu as besoin d'outils pour tolérer l'incertitude et reconstruire la confiance. La formation te guidera vers une sécurité qui ne dépend pas du contrôle externe.",
+                ctaMessage: "Tu as besoin de comprendre que le contrôle est une illusion qui renforce ta jalousie. La formation t'apprendra à tolérer l'incertitude et construire une sécurité qui ne dépend pas du contrôle externe."
+            },
+            ruminant: {
+                icon: "💭",
+                title: "La Jalouse Ruminante",
+                description: "Ta jalousie vit dans ta tête. Tu analyses, réanalyses, imagines des scénarios, compares. Tes pensées tournent en boucle et tu ne peux pas arrêter de penser. C'est mental et épuisant.",
+                traits: [
+                    "Pensées obsessionnelles qui tournent en boucle",
+                    "Scénarios catastrophes à répétition",
+                    "Analyse mentale excessive de chaque détail",
+                    "Comparaisons constantes avec les autres"
+                ],
+                advice: "Ton travail principal : sortir de ta tête et revenir dans le moment présent. Tu as besoin d'outils pour interrompre les ruminations et ancrer ton attention ailleurs. La formation te donnera des techniques concrètes pour briser le cycle des pensées obsessionnelles.",
+                ctaMessage: "Tu dois apprendre à sortir de ta tête et interrompre le cycle des ruminations. La formation te donnera des techniques concrètes pour ancrer ton attention dans le présent et briser les pensées obsessionnelles."
+            },
+            consciente: {
+                icon: "✨",
+                title: "La Jalouse Consciente",
+                description: "Ta jalousie existe, mais tu la gères. Tu ressens l'émotion, tu la nommes, tu en parles. Tu as des outils et tu les utilises. Tu n'es pas parfaite, mais tu es consciente et tu avances.",
+                traits: [
+                    "Capacité à identifier et nommer l'émotion rapidement",
+                    "Communication ouverte et bienveillante avec ton partenaire",
+                    "Utilisation d'outils de gestion émotionnelle",
+                    "La jalousie ne paralyse pas ta vie quotidienne"
+                ],
+                advice: "Continue ce que tu fais ! Tu es sur la bonne voie. Ta conscience de tes émotions et ta capacité à les gérer sont de vraies forces. La formation peut t'aider à affiner tes outils et te préparer pour les moments où l'intensité monte malgré tout.",
+                ctaMessage: "Tu gères déjà bien ta jalousie, bravo ! Mais tu veux aller encore plus loin ? La formation te donnera des outils avancés pour les moments où ça devient plus intense, et t'aidera à transformer complètement ta relation à la jalousie."
+            }
+        };
+        
+        let currentQuestion = 0;
+        let scores = {
+            submerge: 0,
+            volcanique: 0,
+            glaciale: 0,
+            controlant: 0,
+            ruminant: 0,
+            consciente: 0
+        };
+        let selectedOptions = [];
+        
+        function startQuiz() {
+            document.getElementById("intro").style.display = "none";
+            document.getElementById("progressBar").style.display = "block";
+            showQuestion(0);
+        }
+        
+        function showQuestion(index) {
+            currentQuestion = index;
+            updateProgress();
+            
+            const container = document.getElementById("quizContainer");
+            const q = questions[index];
+            
+            let html = "<div class=\"question-container active\">";
+            html += "<div class=\"question\">";
+            html += "<p class=\"question-number\">Question " + (index + 1) + " sur " + questions.length + "</p>";
+            html += "<h3>" + q.question + "</h3>";
+            html += "</div>";
+            html += "<div class=\"options\" id=\"options-" + index + "\">";
+            
+            for (let i = 0; i < q.options.length; i++) {
+                const option = q.options[i];
+                html += "<div class=\"option\" onclick=\"selectOption(" + index + ", " + i + ", '" + option.type + "')\">";
+                html += option.text;
+                html += "</div>";
+            }
+            
+            html += "</div>";
+            html += "<button class=\"button\" id=\"nextBtn\" onclick=\"nextQuestion()\" disabled>QUESTION SUIVANTE</button>";
+            html += "</div>";
+            
+            container.innerHTML = html;
+        }
+        
+        function selectOption(questionIndex, optionIndex, type) {
+            const options = document.querySelectorAll("#options-" + questionIndex + " .option");
+            options.forEach(function(opt) {
+                opt.classList.remove("selected");
+            });
+            options[optionIndex].classList.add("selected");
+            
+            selectedOptions[questionIndex] = type;
+            scores[type]++;
+            
+            document.getElementById("nextBtn").disabled = false;
+        }
+        
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                showQuestion(currentQuestion + 1);
+            } else {
+                showResults();
+            }
+        }
+        
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById("progressFill").style.width = progress + "%";
+        }
+        
+        function showResults() {
+            let maxScore = 0;
+            let dominantType = "";
+            
+            for (let type in scores) {
+                if (scores[type] > maxScore) {
+                    maxScore = scores[type];
+                    dominantType = type;
+                }
+            }
+            
+            const profile = profiles[dominantType];
+            
+            document.getElementById("quizContainer").style.display = "none";
+            document.getElementById("progressBar").style.display = "none";
+            document.getElementById("results").style.display = "block";
+            
+            document.getElementById("resultIcon").textContent = profile.icon;
+            document.getElementById("resultTitle").textContent = profile.title;
+            document.getElementById("resultDescription").textContent = profile.description;
+            document.getElementById("resultAdvice").textContent = profile.advice;
+            document.getElementById("ctaMessage").textContent = profile.ctaMessage;
+            
+            let traitsHtml = "";
+            for (let i = 0; i < profile.traits.length; i++) {
+                traitsHtml += "<li>" + profile.traits[i] + "</li>";
+            }
+            document.getElementById("resultTraits").innerHTML = traitsHtml;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function submitEmail(event) {
+            event.preventDefault();
+            const email = document.getElementById("emailInput").value;
+            
+            // ICI : Tu peux intégrer ton système d'email marketing
+            // Par exemple : Mailchimp, ConvertKit, etc.
+            
+            alert("Merci ! Tu vas recevoir ton analyse détaillée à l'adresse : " + email);
+            
+            // Masquer le formulaire après soumission
+            document.querySelector(".email-capture").innerHTML = "<h3>✅ C'est envoyé !</h3><p>Vérifie tes emails (et tes spams) dans quelques minutes.</p>";
+        }
+        
+        function goToFormation() {
+            // REMPLACE "#" par ton URL Podia réelle
+            window.location.href = "#";
+            
+            // Exemple : window.location.href = "https://lidywilliams.podia.com/gerer-la-jalousie";
+        }
+    </script>
+</body>
+</html>
